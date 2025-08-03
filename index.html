@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thanuja Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <!-- Typed.js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: hsl(240, 57%, 18%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      height: 80px;
+      background-color: rgb(28, 28, 225);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+    }
+
+    nav ul li {
+      list-style: none;
+      margin: 0 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .first {
+      font-size: 1.5rem;
+    }
+
+    .firstsection {
+      display: flex;
+      justify-content: space-around;
+      margin: 60px 0;
+    }
+
+    .leftsection {
+      width: 50%;
+      font-size: 3rem;
+      margin: 70px 0;
+      animation: slideInLeft 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        transform: translateX(-100px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .leftsection div {
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .leftsection div:nth-child(2) {
+      animation-delay: 1.2s;
+    }
+
+    .leftsection div:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .firstsection > div {
+      width: 30%;
+    }
+
+    .rightsection img {
+      width: 100%;
+      margin: 70px 0;
+    }
+
+    .purple {
+      color: rgb(148, 69, 222);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .skills {
+      text-align: center;
+      margin: auto;
+      width: 20%;
+    }
+
+    .skills-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .left-skills, .right-skills {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 15px;
+    }
+
+    .skill-btn {
+      background: rgb(148, 69, 222);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: transform 0.3s ease;
+    }
+
+    .skill-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .about {
+      text-align: center;
+      margin: 50px auto;
+      width: 60%;
+      font-size: 1.2rem;
+    }
+
+    .about img {
+      margin: 20px;
+      border-radius: 30%;
+      width: 200px;
+    }
+
+    .education {
+      text-align: center;
+      margin: 50px auto;
+      width: 50%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: rgb(148, 69, 222);
+    }
+
+    .projects {
+      text-align: center;
+      margin: 50px auto;
+      width: 80%;
+    }
+
+    .project-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .project-card {
+      background-color: #1e1e2f;
+      border: 1px solid #444;
+      border-radius: 15px;
+      padding: 20px;
+      width: 300px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0px 10px 20px rgba(148, 69, 222, 0.4);
+    }
+
+    .project-card h3 {
+      color: rgb(148, 69, 222);
+    }
+
+    .project-card a {
+      color: #fff;
+      text-decoration: underline;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .contact a {
+      color: rgb(148, 69, 222);
+      font-size: 1.2rem;
+      margin: 10px;
+      display: inline-block;
+    }
+
+    .contact p {
+      text-align: center;
+      color: antiquewhite;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: rgb(28, 28, 225);
+      color: white;
+      margin-top: 50px;
+    }
+
+    .resume-download {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .resume-download a {
+      background-color: rgb(148, 69, 222);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .resume-download a:hover {
+      background-color: #9c57df;
+    }
+
+    /* Back to top button */
+    #backToTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: rgb(148, 69, 222);
+      color: white;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    #backToTopBtn:hover {
+      background-color: #9c57df;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="first">Thanuja Portfolio</div>
+      <div class="Second">
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="firstsection animate__animated animate__fadeIn">
+      <div class="leftsection">
+        Hello, My name is <span class="purple">Thanuja</span>
+        <div>and I am a passionate</div>
+        <div><span id="typed"></span></div>
+      </div>
+      <div class="rightsection">
+        <img src="./web-developer.512x373.png" alt="">
+      </div>
+    </section>
+
+    <section id="about" class="about animate__animated animate__fadeInLeft">
+      <h2>About Me</h2>
+      <img src="./img1.png.jpg" alt="">
+      <p>Hi, I am <span class="purple">Thanuja Atmakuri</span>, a 3rd-year undergraduate student at GMR Institute of Technology, pursuing a degree in Artificial Intelligence and Machine Learning. I have a deep passion for web development and software engineering.</p>
+      <p>I enjoy creating real-world applications that bridge the gap between theory and practice. I regularly participate in hands-on projects and hackathons to improve my skills.</p>
+    </section>
+
+    <section class="resume-download">
+      <a href="./Thanuja_Resume.pdf" download>Download My Resume</a>
+    </section>
+
+    <section id="skills" class="skills">
+      <h2 class="animate__animated animate__fadeInUp">My Skills</h2>
+      <div class="skills-container">
+        <div class="left-skills">
+          <button class="skill-btn">HTML</button>
+          <button class="skill-btn">CSS</button>
+          <button class="skill-btn">JavaScript</button>
+        </div>
+        <div class="right-skills">
+          <button class="skill-btn">C</button>
+          <button class="skill-btn">Java</button>
+          <button class="skill-btn">Python</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <h2 class="animate__animated animate__fadeInUp">Projects</h2>
+      <div class="project-container">
+        <div class="project-card">
+          <h3>Full Stack TODO List App</h3>
+          <p>A task management tool with user authentication, real-time updates, and CRUD features using MERN stack.</p>
+          <a href="https://github.com/Thanuja-0806/todo-app" target="_blank">View Code</a>
+        </div>
+        <div class="project-card">
+          <h3>Blog Management System</h3>
+          <p>A blogging platform to create, update, and manage blog posts, featuring user login and admin roles.</p>
+          <a href="https://github.com/Thanuja-0806/blog-management" target="_blank">View Code</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="education animate__animated animate__fadeIn">
+      <h2>Education</h2>
+      <table>
+        <tr><th>Qualification</th><th>Institution</th><th>GPA</th></tr>
+        <tr><td>SSC</td><td>GMR V DAV Public School</td><td>9.14</td></tr>
+        <tr><td>Intermediate</td><td>Sri Chaitanya Junior College</td><td>9.57</td></tr>
+        <tr><td>B.Tech (AIML)</td><td>GMR Institute of Technology</td><td>9.26 (Current)</td></tr>
+      </table>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
+      <p><i class="fas fa-envelope"></i> Email: <a href="mailto:tanujaatmakuri@gmail.com">tanujaatmakuri@gmail.com</a></p>
+      <p><i class="fas fa-phone"></i> Phone: <a href="tel:6300507904">6300507904</a></p>
+      <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/TanujaAtmakuri" target="_blank">Thanuja Atmakuri</a></p>
+      <p><i class="fab fa-github"></i> GitHub: <a href="https://github.com/Thanuja-0806" target="_blank">Thanuja-0806</a></p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Thanuja Atmakuri | All Rights Reserved
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" title="Back to Top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- JavaScript -->
+  <script>
+    // Typed.js animation
+    var typed = new Typed("#typed", {
+      strings: ["Web Developer", "ML Enthusiast", "Full Stack Learner"],
+      typeSpeed: 60,
+      backSpeed: 40,
+      loop: true
+    });
+
+    // Show/Hide Back to Top Button
+    const topBtn = document.getElementById("backToTopBtn");
+    window.onscroll = function () {
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        topBtn.style.display = "block";
+      } else {
+        topBtn.style.display = "none";
+      }
+    };
+
+    // Scroll to top on click
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
